@@ -139,10 +139,13 @@ fn ui_prompt_user(label: &str) -> String {
 
         let mut buf = String::from("");
 
-        let result = io::stdin().read_line(&mut buf);
-        if result.is_err() {
-            ui_print_error_msg("Failed to get user input. Please try again");
-            continue;
+        match io::stdin().read_line(&mut buf) {
+            Ok(0) => std::process::exit(0),
+            Ok(_) => {}
+            Err(_) => {
+                ui_print_error_msg("Failed to get user input. Please try again");
+                continue;
+            }
         }
 
         let buf = buf.trim();
